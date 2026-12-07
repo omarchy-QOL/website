@@ -6,7 +6,7 @@ description:
 shortDescription: A minimal XKB picker with a pulsing layout indicator.
 category: Compositor
 status: published
-version: 0.2.8
+version: 0.2.9
 pluginOrder: 3
 kinds:
   - bar widget
@@ -19,8 +19,9 @@ intro: >-
 highlights:
   - Displays the active physical keyboard layout
   - Switches XKB layouts directly from the bar
-  - Preserves a distinct layout per window
-  - Adds custom labels and an on-screen keyboard viewer
+  - Remembers each window's layout, and new windows can start on one you choose
+  - Pulses in a preset or custom color, or switches quietly with animation off
+  - Adds custom labels, a keycap style, and an on-screen keyboard viewer
 screenshots:
   - src: /media/keyboard-layout/preview-v0.2.8.webp
     alt: Keyboard layout menu and settings
@@ -32,8 +33,8 @@ videos:
     poster: /media/keyboard-layout/demo-v0.2.0.webp
     title: Keyboard layout switching
     description:
-      Change layouts, choose a pulse color, add languages, and update the
-      switching shortcut.
+      Change layouts, choose a pulse color, and open input.lua to add languages
+      or change the switching shortcut.
     duration: PT1M22S
     uploadDate: "2026-08-14"
     width: 1920
@@ -44,4 +45,10 @@ videos:
   you disable or remove it.
 - Scroll over the label to cycle through your layouts.
 - **View** opens an on-screen keyboard that types into the window you are in
-  without taking focus. Handy for the odd accent.
+  without taking focus. Hold a letter for its accents; dead keys, sticky
+  modifiers, and ANSI, ISO, ABNT, or JIS shapes are covered too.
+- **Emoji** in the same menu opens Omarchy's emoji picker.
+- Settings shows Omarchy's layout shortcut, `Super + I` by default, and opens
+  `input.lua` when you want to change it. The plugin never rewrites that file.
+- Its native helper ships for x86-64. Elsewhere the viewer and per-window
+  layouts need a native build, while picking a layout still works.

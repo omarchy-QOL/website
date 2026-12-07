@@ -23,7 +23,7 @@ highlights:
   - Controls when the update indicator should be visible
 screenshots:
   - src: /media/update-channel/preview-v0.1.0.webp
-    alt: Update Channel panel and settings
+    alt: Update Channel panel
     caption: Update channel controls
     width: 390
     height: 245
@@ -33,4 +33,8 @@ screenshots:
 - Pick stable, rc, edge, or dev, and the panel links straight to that channel's
   changelog, pull requests, and issues.
 - You decide when the icon shows up: only when updates exist, hidden until the
-  next check, or always.
+  next check, or always, optionally as the Omarchy logo.
+- **Run without confirmation** makes a left click run `omarchy update -y`, and
+  **Refresh update info** checks for updates on demand.
+- Changes confirm themselves with a short pulse in a preset or custom color.
+- Needs Omarchy Quattro 4.0 or newer.

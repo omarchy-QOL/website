@@ -12,8 +12,9 @@ pluginOrder: 9
 kinds:
   - overlay
 highlights:
-  - Reads a transparent snapshot of public plugin data
-  - Supports custom Lua scoring functions
+  - Pin up to ten plugins and compare views, copies, hearts, and stars over time
+  - Adds up to three custom metrics as small Lua functions
+  - Reads public data only; pins, settings, and Lua stay on your machine
   - Lives in Labs while the data model and interaction settle
 screenshots:
   - src: /media/metaplug/preview-v0.1.0.webp

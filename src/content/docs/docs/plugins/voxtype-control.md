@@ -19,7 +19,7 @@ intro: >-
 highlights:
   - Selects installed models and their supported language choices
   - Unloads models without deleting their files
-  - Recovers completed transcripts
+  - Searches, copies, and deletes completed transcripts
   - Opens the Voxtype TUI, settings, and spelling replacements
 ---
 
@@ -27,6 +27,12 @@ highlights:
   helper. Neither comes with the plugin.
 - Every finished dictation is saved locally as text, never as audio, so one that
   did not paste is not lost. Find and copy it under **Transcripts**.
+- Left-click opens a keyboard-first panel (arrows or `h/j/k/l`); right-click
+  opens Voxtype's terminal menu.
+- A failed recording shows a desktop notification and a pulsing microphone, and
+  the icon flashes green once a newly applied model is ready.
+- Omarchy's own dictation indicator stays in place; remove `Dictation` from
+  `shell.json` if you only want this one.
 
 Words it keeps getting wrong go into a small replacements file:
 

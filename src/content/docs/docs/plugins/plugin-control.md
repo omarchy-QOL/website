@@ -6,7 +6,7 @@ description:
 shortDescription: A fast command palette for the entire plugin lifecycle.
 category: Launcher
 status: published
-version: 0.3.3
+version: 0.3.7
 pluginOrder: 4
 kinds:
   - service
@@ -22,6 +22,8 @@ highlights:
   - Opens only when called and stays light while idle
   - Supports a configurable keybinding and optional tray icon
   - Keeps common plugin operations in one keyboard-first surface
+  - Rest on a plugin to see its image, stats, and verification at a glance
+  - Adds exactly the commit the marketplace reviewed
 screenshots:
   - src: /media/plugin-control/preview-v0.2.1.webp
     alt: Plugin Control command palette
@@ -54,6 +56,14 @@ videos:
   pulls fresh catalog data when you want it.
 - `Ctrl+u` lists the plugins you can update. Only clean fast-forward updates are
   offered, and when one is not safe it tells you why.
+- Type `add`, `remove`, `enable`, `disable`, or `update` to narrow the list to
+  that action.
+- `Ctrl+i` shows a plugin's details and verification state, `Ctrl+w` opens its
+  marketplace page, and `Ctrl+g` its repository. Verification means the
+  marketplace checked that commit; it is not a security audit.
+- Marketplace and installed versions are shown side by side, so you can see what
+  an update would bring.
+- Needs Omarchy Quattro 4.0.5 or newer.
 
 Plugins cannot register global shortcuts themselves. To open it with `Ctrl+p`,
 add this to your `bindings.lua`:
