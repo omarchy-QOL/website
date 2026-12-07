@@ -13,7 +13,8 @@ kinds:
   - service
   - bar widget
 sourceUrl: https://github.com/omarchy-QOL/syncshell
-installCommand: omarchy plugin add https://github.com/omarchy-QOL/syncshell
+installCommand:
+  omarchy plugin add https://github.com/omarchy-QOL/syncshell --enable
 intro: >-
   Syncthing quietly does its job; Syncshell lets you see it working. A glance at
   the bar tells you your folders are in sync, and the odd problem gets fixed
@@ -51,7 +52,7 @@ screenshots:
     width: 1908
     height: 1075
 videos:
-  - src: /media/syncshell/01_syncthing_file_activity-v0.2.4.mp4
+  - src: /media/syncshell/01_syncthing_file_activity-stream-v0.2.4.mp4
     poster: /media/syncshell/01_syncthing_file_activity-v0.2.4.webp
     title: File activity
     description:
@@ -61,7 +62,7 @@ videos:
     uploadDate: "2026-10-04"
     width: 1920
     height: 1200
-  - src: /media/syncshell/02_syncthing_folder_lifecycle-v0.2.4.mp4
+  - src: /media/syncshell/02_syncthing_folder_lifecycle-stream-v0.2.4.mp4
     poster: /media/syncshell/02_syncthing_folder_lifecycle-v0.2.4.webp
     title: Folder lifecycle
     description:
@@ -70,7 +71,7 @@ videos:
     uploadDate: "2026-10-04"
     width: 1920
     height: 1200
-  - src: /media/syncshell/03_syncthing_theme_aware_webUI-v0.2.4.mp4
+  - src: /media/syncshell/03_syncthing_theme_aware_webUI-stream-v0.2.4.mp4
     poster: /media/syncshell/03_syncthing_theme_aware_webUI-v0.2.4.webp
     title: Theme-aware web UI, bar icon, and settings
     description:
@@ -80,7 +81,7 @@ videos:
     uploadDate: "2026-10-05"
     width: 1920
     height: 1200
-  - src: /media/syncshell/04_syncthing_icon_change_and_other_settings-v0.2.4.mp4
+  - src: /media/syncshell/04_syncthing_icon_change_and_other_settings-stream-v0.2.4.mp4
     poster: /media/syncshell/04_syncthing_icon_change_and_other_settings-v0.2.4.webp
     title: Multi-device management
     description:

@@ -12,7 +12,7 @@ kinds:
   - bar widget
 sourceUrl: https://github.com/omarchy-QOL/voxtype-control
 installCommand:
-  omarchy plugin add https://github.com/omarchy-QOL/voxtype-control
+  omarchy plugin add https://github.com/omarchy-QOL/voxtype-control --enable
 intro: >-
   Speak instead of type, entirely on your own machine. Pick the model and
   language that fit the moment, right from the bar.

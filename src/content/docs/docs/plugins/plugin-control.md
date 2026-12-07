@@ -13,7 +13,8 @@ kinds:
   - overlay
   - bar widget
 sourceUrl: https://github.com/omarchy-QOL/plugin-control
-installCommand: omarchy plugin add https://github.com/omarchy-QOL/plugin-control
+installCommand:
+  omarchy plugin add https://github.com/omarchy-QOL/plugin-control --enable
 intro: >-
   Managing plugins can feel like opening a file in your editor: press a key,
   type a few letters, pick an action. Plugin Control keeps the whole plugin

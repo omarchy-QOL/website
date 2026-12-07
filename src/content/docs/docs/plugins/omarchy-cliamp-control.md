@@ -14,6 +14,7 @@ kinds:
 sourceUrl: https://github.com/omarchy-QOL/omarchy-cliamp-control
 installCommand:
   omarchy plugin add https://github.com/omarchy-QOL/omarchy-cliamp-control
+  --enable
 intro: >-
   Music that is there when you want it and gone when you don't. Press your
   shortcut and CLIamp slides in from the edge you chose; press it again and it
@@ -31,7 +32,7 @@ screenshots:
     width: 1920
     height: 1200
 videos:
-  - src: /media/cliamp-control/demo-v0.2.1.mp4
+  - src: /media/cliamp-control/demo-stream-v0.2.1.mp4
     poster: /media/cliamp-control/demo-v0.2.1.webp
     title: Position, size, and toggle
     description:
