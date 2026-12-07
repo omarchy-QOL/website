@@ -13,6 +13,7 @@ kinds:
 sourceUrl: https://github.com/omarchy-QOL/omarchy-keyboard-layout
 installCommand:
   omarchy plugin add https://github.com/omarchy-QOL/omarchy-keyboard-layout
+  --enable
 intro: >-
   Type in more than one language? A quick pulse in the bar tells you which
   layout you just switched to, before the first wrong word appears.

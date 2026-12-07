@@ -14,6 +14,7 @@ kinds:
 sourceUrl: https://github.com/omarchy-QOL/omarchy-update-stream
 installCommand:
   omarchy plugin add https://github.com/omarchy-QOL/omarchy-update-stream
+  --enable
 intro: >-
   Updating Omarchy stays a single click, and trying another package channel is
   just as easy when you want to see what comes next.

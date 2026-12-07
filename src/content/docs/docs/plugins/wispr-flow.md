@@ -14,6 +14,7 @@ kinds:
 sourceUrl: https://github.com/omarchy-QOL/wispr-flow-quattro-plugin
 installCommand:
   omarchy plugin add https://github.com/omarchy-QOL/wispr-flow-quattro-plugin
+  --enable
 intro: >-
   Wispr Flow keeps working the way it always has; the bar simply shows you when
   it is running and when it is listening.

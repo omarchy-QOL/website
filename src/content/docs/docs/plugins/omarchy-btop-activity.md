@@ -14,6 +14,7 @@ kinds:
 sourceUrl: https://github.com/omarchy-QOL/omarchy-btop-activity
 installCommand:
   omarchy plugin add https://github.com/omarchy-QOL/omarchy-btop-activity
+  --enable
 intro: >-
   Keep an eye on your machine without keeping a monitor open. The numbers sit
   quietly in the bar, and btop is one click away when they look interesting.
