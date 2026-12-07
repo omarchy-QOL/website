@@ -23,6 +23,7 @@ highlights:
   - Opens from any screen edge, at its start, center, or end
   - Resizes instantly and can leave the desktop undimmed
   - Can stay open while you work in other windows
+  - Under 1,200 lines of core code and below 4 MiB while idle
 screenshots:
   - src: /media/cliamp-control/preview-v0.2.1.webp
     alt: CLIamp drop-down and window controls
@@ -42,7 +43,11 @@ videos:
 ---
 
 - It works with the CLIamp shortcut you already have (Omarchy's default is
-  `Super+Shift+Alt+M`), so there is nothing to rebind.
+  `Super+Shift+Alt+M`), so there is nothing to rebind. Removing the plugin gives
+  your original music shortcuts back.
+- CLIamp opens exactly as it would in a terminal, with your own library,
+  playlists, and settings.
+- Needs Hyprland 0.56.2 or newer.
 - Turn on **Keep open** to leave the player up while you work. It then floats
   above your windows, and Alt+Tab still reaches everything else.
 
