@@ -1,0 +1,12 @@
+---
+interface Props {
+  label?: string
+  title: string
+  id?: string
+}
+
+const { label, title, id } = Astro.props
+---
+
+{label && <p class="docs-label">{label}</p>}
+<h2 id={id}>{title}</h2>

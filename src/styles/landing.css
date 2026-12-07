@@ -28,7 +28,9 @@
   padding: 2.25rem 3rem 1.5rem;
 }
 
-.section-block {
+/* Boxed landing blocks share one frame. */
+.section-block,
+.labs-callout {
   margin-top: 1rem;
   padding: 3rem;
   border: 2px solid var(--border);
@@ -100,9 +102,6 @@
   display: grid;
   align-items: end;
   gap: 3rem;
-  margin-top: 1rem;
-  padding: 3rem;
-  border: 2px solid var(--border);
   background: var(--surface);
   grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 1fr) auto;
 }

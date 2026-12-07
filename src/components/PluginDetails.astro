@@ -1,7 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content"
 import { Code, Icon } from "@astrojs/starlight/components"
-import VideoGrid from "./VideoGrid.astro"
+import MediaGrid from "./MediaGrid.astro"
+import Section from "./Section.astro"
+import SectionHeading from "./SectionHeading.astro"
 
 type Props = Extract<CollectionEntry<"docs">["data"], { pluginOrder: number }>
 
@@ -31,79 +33,50 @@ const hasDemo = screenshots.length > 0 || videos.length > 0
 
 {
   hasDemo && (
-    <section class="docs-section demo-section" aria-labelledby="demo-title">
-      <p class="docs-label">Demo</p>
-      <h2 id="demo-title">See it before you install it</h2>
-
-      {screenshots.length > 0 && (
-        <div class="demo-screenshot-grid">
-          {screenshots.map((screenshot) => (
-            <figure class="demo-figure">
-              <a class="demo-image-frame" href={screenshot.src} target="_blank" rel="noreferrer">
-                <img
-                  src={screenshot.src}
-                  alt={screenshot.alt}
-                  width={screenshot.width}
-                  height={screenshot.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <figcaption>{screenshot.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
+    <Section class="demo-section" id="demo-title" label="Demo" title="See it before you install it">
+      {screenshots.length > 0 && <MediaGrid screenshots={screenshots} />}
 
       {videos.length > 0 && (
         <div class="demo-video-section">
           <h3>Videos</h3>
-          <VideoGrid videos={videos} />
+          <MediaGrid videos={videos} />
         </div>
       )}
-    </section>
+    </Section>
   )
 }
 
-<section class="docs-section" aria-labelledby="does-title">
-  <p class="docs-label">Overview</p>
-  <h2 id="does-title">What it does</h2>
+<Section id="does-title" label="Overview" title="What it does">
   {intro && <p class="plugin-intro">{intro}</p>}
   <ul class="feature-list">
     {highlights.map((highlight) => <li>{highlight}</li>)}
   </ul>
-</section>
+</Section>
 
 {
   Astro.slots.has("default") && (
-    <section class="docs-section plugin-notes" aria-labelledby="notes-title">
-      <p class="docs-label">Details</p>
-      <h2 id="notes-title">Good to know</h2>
+    <Section class="plugin-notes" id="notes-title" label="Details" title="Good to know">
       <slot />
-    </section>
+    </Section>
   )
 }
 
 {
   installCommand ? (
-    <section class="docs-section" aria-labelledby="install-title">
-      <p class="docs-label">Quick start</p>
-      <h2 id="install-title">Install from GitHub</h2>
+    <Section id="install-title" label="Quick start" title="Install from GitHub">
       <Code code={installCommand} lang="bash" />
       <p class="docs-note">
         Review the repository README before installation for current dependencies, configuration notes, and removal
         behavior.
       </p>
-    </section>
+    </Section>
   ) : (
-    <section class="docs-section lab-notice" aria-labelledby="lab-title">
-      <p class="docs-label">Status</p>
-      <h2 id="lab-title">Still in the workshop</h2>
+    <Section class="lab-notice" id="lab-title" label="Status" title="Still in the workshop">
       <p>
         This experiment is tracked locally and is not offered as a public install yet. Its page records the direction
         without pretending the interface or data contract is finished.
       </p>
-    </section>
+    </Section>
   )
 }
 
@@ -111,8 +84,7 @@ const hasDemo = screenshots.length > 0 || videos.length > 0
   sourceUrl && (
     <section class="source-panel" aria-label="Source repository">
       <div>
-        <p class="docs-label">Source code</p>
-        <h2>README, code, issues, and releases</h2>
+        <SectionHeading label="Source code" title="README, code, issues, and releases" />
       </div>
       <a class="button button-primary source-button" href={sourceUrl}>
         <Icon name="github" size="1.1rem" />

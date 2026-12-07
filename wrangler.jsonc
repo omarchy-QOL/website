@@ -2,6 +2,12 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "omarchy-qol-website",
   "compatibility_date": "2026-08-31",
+  // Media goes through the Worker so videos get byte ranges and stay seekable.
+  "main": "./infra/site-worker.js",
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/media/*"],
+  },
   "routes": [
     {
       "pattern": "omarchyqol.com",

@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content"
+import MediaFigure from "./MediaFigure.astro"
+
+type PluginData = CollectionEntry<"docs">["data"]
+
+type Props =
+  | { screenshots: NonNullable<PluginData["screenshots"]> }
+  | { videos: NonNullable<PluginData["videos"]>; preload?: "none" | "metadata" }
+
+const props = Astro.props
+---
+
+{
+  "screenshots" in props ? (
+    <div class="demo-screenshot-grid">
+      {props.screenshots.map((screenshot) => (
+        <MediaFigure
+          kind="image"
+          src={screenshot.src}
+          alt={screenshot.alt}
+          title={screenshot.caption}
+          width={screenshot.width}
+          height={screenshot.height}
+        />
+      ))}
+    </div>
+  ) : (
+    <div class="demo-video-grid">
+      {props.videos.map((video) => (
+        <MediaFigure
+          kind="video"
+          src={video.src}
+          poster={video.poster}
+          preload={props.preload}
+          title={video.title}
+          description={video.description}
+          width={video.width}
+          height={video.height}
+        />
+      ))}
+    </div>
+  )
+}
