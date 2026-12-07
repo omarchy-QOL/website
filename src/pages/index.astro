@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content"
 import SiteHeader from "../components/SiteHeader.astro"
-import VideoGrid from "../components/VideoGrid.astro"
+import MediaGrid from "../components/MediaGrid.astro"
+import Section from "../components/Section.astro"
+import SectionHeading from "../components/SectionHeading.astro"
 import BaseLayout from "../layouts/BaseLayout.astro"
 
 export const prerender = true
@@ -34,26 +36,28 @@ const syncshellVideos = syncshell?.data.videos ?? []
 
         {
           syncshellVideos.length > 0 && (
-            <section class="section-block landing-demo-section" aria-labelledby="syncshell-demo-title">
-              <div class="section-heading landing-demo-heading">
-                <h2 id="syncshell-demo-title">Demo of Syncshell</h2>
-                <a class="text-link" href={syncshell ? `/${syncshell.id}` : "/docs/plugins/syncshell"}>
-                  View Syncshell
-                </a>
-              </div>
-              <VideoGrid videos={syncshellVideos} preload="none" />
-            </section>
+            <Section
+              variant="panel"
+              class="landing-demo-section"
+              headingClass="landing-demo-heading"
+              id="syncshell-demo-title"
+              title="Demo of Syncshell"
+            >
+              <a slot="action" class="text-link" href={syncshell ? `/${syncshell.id}` : "/docs/plugins/syncshell"}>
+                View Syncshell
+              </a>
+              <MediaGrid videos={syncshellVideos} preload="none" />
+            </Section>
           )
         }
 
-        <section class="section-block" id="plugins" aria-labelledby="plugins-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">The plugins</p>
-              <h2 id="plugins-title">{publishedPlugins.length} plugins from the Omarchy-QoL setup</h2>
-            </div>
-          </div>
-
+        <Section
+          variant="panel"
+          anchor="plugins"
+          id="plugins-title"
+          label="The plugins"
+          title={`${publishedPlugins.length} plugins from the Omarchy-QoL setup`}
+        >
           <div class="plugin-grid">
             {
               publishedPlugins.map((plugin) => (
@@ -65,12 +69,11 @@ const syncshellVideos = syncshell?.data.videos ?? []
               ))
             }
           </div>
-        </section>
+        </Section>
 
         <section class="labs-callout" aria-labelledby="labs-title">
           <div>
-            <p class="eyebrow">Labs</p>
-            <h2 id="labs-title">Ideas and experiments for future plugins</h2>
+            <SectionHeading label="Labs" title="Ideas and experiments for future plugins" id="labs-title" />
           </div>
           <p>
             Metaplug and Dropbox Quota are current experiments. So neither has a public install yet, but you can get

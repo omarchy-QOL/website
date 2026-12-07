@@ -1,0 +1,36 @@
+---
+import SectionHeading from "./SectionHeading.astro"
+
+// "docs" is the ruled section of plugin pages; "panel" is the boxed landing
+// block, whose heading can carry an action link in the `action` slot.
+interface Props {
+  id: string
+  title: string
+  label?: string
+  variant?: "docs" | "panel"
+  anchor?: string
+  class?: string
+  headingClass?: string
+}
+
+const { id, title, label, variant = "docs", anchor, class: className, headingClass } = Astro.props
+---
+
+{
+  variant === "panel" ? (
+    <section class:list={["section-block", className]} id={anchor} aria-labelledby={id}>
+      <div class:list={["section-heading", headingClass]}>
+        <div>
+          <SectionHeading label={label} title={title} id={id} />
+        </div>
+        <slot name="action" />
+      </div>
+      <slot />
+    </section>
+  ) : (
+    <section class:list={["docs-section", className]} id={anchor} aria-labelledby={id}>
+      <SectionHeading label={label} title={title} id={id} />
+      <slot />
+    </section>
+  )
+}

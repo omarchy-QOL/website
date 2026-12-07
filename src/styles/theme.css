@@ -61,7 +61,6 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-.eyebrow,
 .docs-label {
   margin: 0 0 0.5rem;
   color: var(--text-weak);

@@ -1,0 +1,33 @@
+---
+// One screenshot or video with the shared frame and caption, so both media
+// kinds look and behave the same wherever they appear.
+type Props = {
+  title: string
+  description?: string
+  src: string
+  width: number
+  height: number
+} & ({ kind: "image"; alt: string } | { kind: "video"; poster: string; preload?: "none" | "metadata" })
+
+const props = Astro.props
+const { title, description, src, width, height } = props
+---
+
+<figure class="demo-figure">
+  {
+    props.kind === "image" ? (
+      <a class="demo-image-frame" href={src} target="_blank" rel="noreferrer">
+        <img src={src} alt={props.alt} width={width} height={height} loading="lazy" decoding="async" />
+      </a>
+    ) : (
+      <video controls muted playsinline poster={props.poster} preload={props.preload ?? "metadata"} {width} {height}>
+        <source src={src} type="video/mp4" />
+        <a href={src}>Open the {title} video</a>
+      </video>
+    )
+  }
+  <figcaption>
+    <span class="demo-caption-title">{title}</span>
+    {description && <span class="demo-caption-description">{description}</span>}
+  </figcaption>
+</figure>
